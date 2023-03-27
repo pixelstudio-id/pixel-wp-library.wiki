@@ -1,4 +1,6 @@
-# Edje WordPress Library
+# Pixel WordPress Library
+
+> This is forked from [Edje WP Library](https://github.com/hrsetyono/edje-wp-library) to have better versioning number that follows Wordpress version.
 
 ![Edje Wordpress](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/logo.jpg)
 
