@@ -1,5 +1,3 @@
-# Edit Post Columns
-
 ```
 H::edit_post_columns($post_type, $columns);
 ```
