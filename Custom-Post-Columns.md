@@ -29,7 +29,7 @@ We have a Product table and want to add "Thumbnail", "Price", and "Discount" col
 
 ```php
 H::override_columns('product', [
-  'name' => [], // empty array means using default title and content
+  'title' => [], // empty array means using default title and content
   'price' => [],
   'discount' => [
     'name' => 'Discount',
