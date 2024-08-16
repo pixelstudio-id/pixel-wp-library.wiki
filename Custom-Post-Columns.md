@@ -1,5 +1,5 @@
 ```
-H::edit_post_columns($post_type, $columns);
+px_override_post_columns($post_type, $columns);
 ```
 
 Override all the post type's columns
@@ -34,7 +34,7 @@ We have a Product table and want to add "Title", "Price", and "Discount" column 
 ![Edje WordPress - Complex Column](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/column.jpg)
 
 ```php
-H::override_columns('product', [
+px_override_post_columns('product', [
   'title' => [
     'label' => 'Name',
     // 'title' is a reserved column, therefore the content is automatically filled
