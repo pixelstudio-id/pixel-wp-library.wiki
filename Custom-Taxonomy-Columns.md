@@ -1,12 +1,12 @@
 ```
-H::edit_taxonomy_columns($tax_name, $columns);
+px_override_taxonomy_columns($taxonomy_name, $columns);
 ```
 
 Override all of the Taxonomy's columns.
 
 **PARAMETER**
 
-**`$tax_name`** (string)
+**`$taxonomy_name`** (string)
 
 **`$columns`** (array) - Collection of column's array in `$slug => $args` format. **$slug** is unique key and has some [reserved name](#reserved-column-slugs). Each **$args** contains:
 
@@ -15,7 +15,7 @@ Override all of the Taxonomy's columns.
 - `content` (callable) - Callback to return string content. Accepts two parameters:
 
     - `$term` (WP_Term)
-    - `$fields` (array) - all the ACF fields.
+    - `$fields` (array) - all custom fields, will use ACF if installed.
 
 - `sortable` (boolean) - Whether the column can be sorted or not. Can only sort by alphabet or number. To sort date, it can only sort YYYY-MM-DD format
 
@@ -24,20 +24,27 @@ Override all of the Taxonomy's columns.
 ## EXAMPLE
 
 ```php
-H::edit_taxonomy_columns('product_brand', [
-  'name' => [],
+px_override_taxonomy_columns('product_brand', [
+  'name' => [
+    'label' => 'Name',
+  ],
   'icon' => [
+    'label' => 'Icon',
     'content' => function($term, $fields) {
-      $logo = $fields['logo'] ?? null;
-      if ($logo) {
-        $icon_src = $logo['sizes']['thumbnail'];
+      if (isset($fields['logo'])) {
+        $icon_src = $fields['logo']['sizes']['thumbnail'];
         $content = "<img src='{$icon_src}' width='30'>";
         return $content;
       }
+      return '-';
     }
   ],
-  'description' => [],
-  'posts' => [],
+  'description' => [
+    'label' => 'Description',
+  ],
+  'posts' => [
+    'label' => 'Count',
+  ],
 ]);
 ```
 
@@ -45,11 +52,7 @@ H::edit_taxonomy_columns('product_brand', [
 
 Using one of the reserved slug means the content is automatically populated. They are:
 
-1. Built-in Columns
-
-    - `name`
-    - `description`
-    - `slug`
-    - `posts` - Number of posts with this term.
-
-1. ACF Custom Field
+- `name`
+- `description`
+- `slug`
+- `posts` - Number of posts with this term.
