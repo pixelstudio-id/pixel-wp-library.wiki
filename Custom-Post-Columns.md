@@ -58,9 +58,6 @@ H::override_columns('product', [
       return '';
     }
   ],
-  'date' => [
-    'label' => 'Date',
-  ],
 ]);
 
 
