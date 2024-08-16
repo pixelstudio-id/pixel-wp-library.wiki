@@ -1,4 +1,4 @@
-```
+```php
 px_override_taxonomy_columns($taxonomy_name, $columns);
 ```
 
