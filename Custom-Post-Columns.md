@@ -15,7 +15,7 @@ Override all the post type's columns
 - `content` (callable) - Callback to return string content. Accepts two parameters:
 
     - `$post` (WP_Post)
-    - `$fields` (array) - all meta fields. If ACF is installed, it will use `get_fields()`.
+    - `$fields` (array) - all custom fields, will use ACF if installed.
 
 - `orderby` (string) - The columns to sort by.
 
