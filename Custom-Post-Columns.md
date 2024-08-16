@@ -1,4 +1,4 @@
-```
+```php
 px_override_post_columns($post_type, $columns);
 ```
 
