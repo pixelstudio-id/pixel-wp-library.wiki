@@ -71,7 +71,7 @@ Using one of the reserved slug means the content is automatically populated. The
 
     - `title` - Post's title with edit, quick edit, etc links
     - `author`
-    - `thumbnail` - Featured image 75x75 size
+    - `featured_image` - Featured image 75x75 size
     - `content` - The excerpt
     - `comments` - Comment count
     - `date` - Published date
