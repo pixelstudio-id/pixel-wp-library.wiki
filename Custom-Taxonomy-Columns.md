@@ -10,7 +10,7 @@ Override all of the Taxonomy's columns.
 
 **`$columns`** (array) - Collection of column's array in `$slug => $args` format. **$slug** is unique key and has some [reserved name](#reserved-column-slugs). Each **$args** contains:
 
-- `name` (string) - The column's title. Default is the titleized slug.
+- `label` (string) - The column's title. Default is the titleized slug.
 
 - `content` (callable) - Callback to return string content. Accepts two parameters:
 
